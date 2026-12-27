@@ -1,0 +1,60 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Yangi alifbo" Width="620" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Ink}" UseLayoutRounding="True">
+  <StackPanel Margin="28,22,28,24">
+    <TextBlock Text="Yangi alifboni o'rnatish" FontSize="26" FontWeight="SemiBold"/>
+    <TextBlock Style="{DynamicResource Note}" Margin="0,2,0,18" Text="Bularning hammasini keyin ilovaning o'zida ham o'zgartirsa bo'ladi"/>
+
+    <TextBlock Style="{DynamicResource H}" Text="Qaysi alifboda yozamiz?"/>
+    <UniformGrid Columns="3" Margin="-6,0,-6,20">
+      <RadioButton x:Name="Card0" Tag="raw" Style="{DynamicResource Card}" GroupName="S" Margin="6,0" AutomationProperties.Name="Yangi alifbo">
+        <StackPanel><TextBlock Text="Ş Ç Ö Ğ" FontSize="22" FontWeight="Bold"/><TextBlock Text="Yangi alifbo"/></StackPanel>
+      </RadioButton>
+      <RadioButton x:Name="Card1" Tag="raw" Style="{DynamicResource Card}" GroupName="S" Margin="6,0" AutomationProperties.Name="Eski alifbo">
+        <StackPanel><TextBlock Text="Sh Ch O‘ G‘" FontSize="22" FontWeight="Bold"/><TextBlock Text="Eski alifbo"/></StackPanel>
+      </RadioButton>
+      <RadioButton x:Name="Card2" Tag="raw" Style="{DynamicResource Card}" GroupName="S" Margin="6,0" AutomationProperties.Name="Кирилл">
+        <StackPanel><TextBlock Text="Ш Ч Ў Ғ" FontSize="22" FontWeight="Bold"/><TextBlock Text="Кирилл алифбоси"/></StackPanel>
+      </RadioButton>
+    </UniformGrid>
+
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="20"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Style="{DynamicResource H}" Text="Nimani o'girsin"/>
+        <CheckBox x:Name="FromCyrillic" Content="O'zbekcha kirill klaviaturasi"/>
+        <CheckBox x:Name="FromRussian" Content="Ruscha klaviatura"/>
+        <CheckBox x:Name="FromLatin" Content="Lotin klaviaturasi"/>
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Style="{DynamicResource H}" Text="Ishga tushirish"/>
+        <CheckBox x:Name="Desktop" IsChecked="True" Content="Ish stoliga belgi qo'yish"/>
+        <CheckBox x:Name="Auto" IsChecked="True" Content="Kompyuter yoqilganda ishga tushsin"/>
+      </StackPanel>
+    </Grid>
+
+    <TextBlock x:Name="Message" Margin="0,8,0,0" TextWrapping="Wrap" FontWeight="SemiBold" Visibility="Collapsed"/>
+    <Button x:Name="Go" IsDefault="True" Margin="0,14,0,18" Height="42" FontSize="16" Content="O'rnatish"
+            Foreground="{DynamicResource AccentInk}" Cursor="Hand">
+      <Button.Template>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="B" CornerRadius="8" Background="{DynamicResource Accent}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.88"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.5"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Button.Template>
+    </Button>
+    <WrapPanel>
+      <TextBlock Text="Dasturchi:" Foreground="{DynamicResource Soft}" Margin="0,0,6,0"/>
+      <TextBlock Tag="raw" Text="Ergashqulov Muhammadjon" FontWeight="SemiBold" Margin="0,0,14,0"/>
+      <TextBlock Text="Versiya:" Foreground="{DynamicResource Soft}" Margin="0,0,6,0"/>
+      <TextBlock x:Name="VersionText" Tag="raw"/>
+    </WrapPanel>
+  </StackPanel>
+</Window>
